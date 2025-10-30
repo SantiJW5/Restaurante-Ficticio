@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Platos — Responsive Grid</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#19191d;
+      --bg2:#0f0f0f;
+      
+      --text:#ffffff;
+      --muted:#d9d9d9;
+      --accent: #f33900;
+      --shadow: 0 0 18px rgba(0, 0, 0, 0.432);
+      --radius:18px;
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family:"Jost",system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background-image: linear-gradient(0deg, var(--bg1), var(--bg2));
+      display:flex; flex-direction:column; align-items:center;
+      background-attachment: fixed;
+    }
+    a{ color:inherit; text-decoration:none }
+    img{ max-width:100%; display:block }
+
+
+    .hero{
+      width:min(1200px, 92%);
+      margin: 20px auto 10px;
+    }
+    .hero p{
+      width:100%;
+      padding: 10px 10px;
+      background-image: linear-gradient(90deg, rgb(22, 22, 24), rgb(12, 12, 17));
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.226);
+      
+    }
+
+    /* Sobre nosotros*/
+
+    #nosotros{
+      width:min(1200px, 92%);
+      margin: 0px auto 20px;
+      padding: 10px 0px;
+      
+    }
+    #nosotros p{
+      width:100%;
+      padding: 10px 10px;
+      background-image: linear-gradient(90deg, rgb(22, 22, 24), rgb(12, 12, 17));
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.226);
+    }
+
+    .chefimg{
+      display: flex;
+      width: 100%;
+      /*border: 1px solid white;*/
+      justify-content: space-between;
+
+    }
+    .chefcocinando{
+      width: 35%;
+      display: flex;
+      justify-content: center;
+      align-items: center; 
+      background-image: linear-gradient(130deg, rgb(23, 24, 26), black, rgb(27, 27, 27));
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.253);
+      border-radius: 20px;
+      object-fit: contain;
+      margin: 10px;
+      overflow: hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .chefcocinando img{
+      width: 95%;
+      height: 95%;
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    /* Barra simple */
+    .bar{
+      width:100%;
+      min-height:80px;
+      display:flex; align-items:center; justify-content:center;
+      padding:10px 16px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      position:sticky; top:0; backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(24,24,24,.9), rgba(8,8,8,.6));
+      z-index:10;
+      justify-content: space-around;
+    }
+    .bar img{
+      width: 100%;
+    }
+    #logo{
+      width: 60px;
+    }
+    .botonb{
+      width: 20%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.1s ease-in-out;
+      font-size: 20px;
+    }
+    .botonb:hover{
+      box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.288);
+      color: rgb(255, 115, 0);
+
+    }
+    .botonb a{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      width: 100%;
+      height: 100%;
+    }
+    /* Contenedor */
+    .container{
+      width:min(1200px, 92%);
+      margin: 0px auto 20px;
+      padding: 10px 0px;
+    }
+    .container h1{
+      margin:0 0 10px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      letter-spacing:.3px;
+      
+    }
+    
+    .subtitle{
+      color:var(--muted);
+      margin:0 0 20px;
+      font-size:16px;
+      background-image: linear-gradient(90deg, rgb(22, 22, 24), rgb(12, 12, 17));
+    }
+
+    /* GRID de Platos */
+    .platos-grid{
+      display:grid;
+      gap:18px;
+      /* Desktop “normal”: 4 columnas */
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Tarjeta Plato */
+    .plato{
+      background-image: linear-gradient(130deg, rgb(43, 32, 32), black, rgb(20, 20, 26));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      display:flex; flex-direction:column; gap:12px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .plato:hover{ transform: translateY(-4px) }
+
+    .plato-media{
+      width:100%;
+      aspect-ratio: 16/9;
+      
+      border-radius:12px;
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .plato-media img{
+      width:100%; height:100%; object-fit:contain;
+      filter: drop-shadow(0 0 16px rgba(255,61,0,.4));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .plato-body{
+      color:#efefef;
+      line-height:1.5;
+      font-size:15px;
+      
+    }
+
+    /* Breakpoints */
+    /* Tablets: 2 columnas */
+    @media (max-width: 1024px){
+      .platos-grid{ grid-template-columns: repeat(2, 1fr) }
+    }
+    /* Móviles: 1 columna */
+    @media (max-width: 600px){
+      .container{ width:94% }
+      .platos-grid{ grid-template-columns: 1fr }
+      .plato{ padding:14px }
+      .plato-body{ font-size:14.5px }
+    }
+    /* /////////////////////////////////////////////////////////////////////////////////////// GALERIA ///// */
+
+    #galeria {
+    width:min(1200px, 92%);
+    margin: 0px auto 20px;
+    padding: 10px 0px;
+    }
+
+    #galeria h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      margin-bottom: 20px;
+      color: #fff; /* o el color de texto de tu tema */
+    }
+
+    /* Contenedor de las imágenes */
+    .grid-fotos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;          /* espacio entre imágenes */
+      flex-wrap: wrap;    /* permite que bajen si no caben */
+      
+    }
+
+    /* Cada imagen */
+    .g-img {
+      flex: 1 1 10%;      /* ancho flexible */
+      max-width: 600px;   /* límite máximo */
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+      background: #111;
+      transition: transform 0.3s ease;
+      
+      
+    }
+
+    .g-img:hover {
+      transform: scale(1.02);
+    }
+
+    .g-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border:1px solid rgba(255,255,255,.20);
+      
+    }
+
+    /* --- RESPONSIVE --- */
+    /* En pantallas pequeñas (celulares) */
+    @media (max-width: 600px) {
+      .grid-fotos {
+        flex-direction: column;  /* cambia a vertical */
+        align-items: center;
+        width: 100%;
+        border-bottom:1px solid rgba(255,255,255,.08);
+      }
+
+      .g-img {
+        width: 100%;
+        max-width: 600px;        /* opcional: ancho limitado en móviles */
+        
+      }
+    }
+    .ubi-contacto {
+      display: flex;
+      gap: 20px;
+      width:min(1200px, 92%);
+      margin: 0px auto 20px;
+      padding: 10px 0px;
+      justify-content: space-between;
+    }
+
+    /* Hace que cada sección ocupe el mismo espacio horizontal */
+    .ubi-contacto section {
+      flex: 1;
+      
+    }
+
+    /* ✅ Cuando el ancho de pantalla sea menor a 700px, cambia a vertical */
+    iframe{
+      width: 100%;
+      border-radius: 10px;
+    }
+    #contacto, #ubicacion{
+      display: flex;
+      flex-direction: column;
+      background-image: linear-gradient(130deg, rgb(16, 19, 26), rgb(8, 8, 10));
+      padding: 20px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    #contacto{
+      height: 200px;
+      padding: 10px;
+    }
+    
+    #ubicacion p{
+      background-color: rgb(29, 30, 31);
+      padding: 10px;
+      border-radius:10px ;
+      box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.226);
+    }
+    
+    @media (max-width: 600px) {
+      .ubi-contacto {
+        flex-direction: column;
+      }
+      #contacto, #ubicacion{
+        width: 100%;
+        
+      }
+    }
+
+    .redes{
+      width: 100%;
+      
+    }
+    .icons{
+      width: 100%;
+      display: flex;
+      object-fit:contain;
+      align-items: center;
+
+    }
+    .redes img{
+      width: 30px;
+      margin: 10px;
+    }
+
+    footer{
+      background-image: linear-gradient(0deg, rgb(5, 5, 8), rgb(15, 15, 15));
+      width: 100%;
+      padding: 10px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      border-radius: 10px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="bar">
+    <a href="" id="logo"><img src="/img/logoburger.png" alt=""></a>
+    <div class="botonb"><a href="#nosotros">Nosotros</a></div>
+    <div class="botonb"><a href="#platos">Platos</a></div>
+    <div class="botonb"><a href="#galeria">Galeria</a></div>
+    <div class="botonb"><a href="#ubicacion">Contacto</a></div>
+    
+  </div>
+
+  <section id="inicio" class="hero">
+    <h1>Restaurante Don Sabor</h1>
+    <p>Sabores caseros con el toque perfecto 🔥</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil blanditiis repellendus dicta aliquid asperiores repellat error beatae nobis earum, accusantium rerum quod distinctio consequatur ipsam possimus at dignissimos voluptas optio quae. Aliquid accusantium deserunt quia fugit praesentium odit eos cumque rerum a exercitationem, quisquam incidunt nulla vero? Fugit incidunt</p>
+  </section>
+
+    <section id="nosotros">
+      <h2>Sobre Nosotros</h2>
+      <p>En Don Sabor combinamos recetas familiares con ingredientes frescos de la región.</p>
+      <p>A continuacion nuestro Chef estrella Steve: </p>
+      <div class="chefimg">
+        <div class="chefcocinando">
+          <img src="/img/steev_pizza.png" alt="Chef principal">
+        </div>
+        <div class="chefcocinando">
+          <img src="/img/steve_burger.png" alt="">
+        </div>
+        <div class="chefcocinando">
+          <img src="/img/steve_broaster.png" alt="">
+        </div>
+      </div>
+    </section>
+
+
+  <main class="container">
+    <section id="platos">
+      <h1>Platos</h1>
+      <p class="subtitle">Nuestros favoritos con un toque casero 🔥</p>
+
+      <div class="platos-grid">
+        <!-- 1 -->
+        <article class="plato">
+          <div class="plato-media">
+            <img src="/img/broaster.png" alt="Pollo broaster">
+          </div>
+          <p class="plato-body">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit esse omnis illum animi
+            repellat quidem praesentium, perferendis dolores odit eos dolor nisi nesciunt in ullam
+            libero delectus minus consectetur!
+          </p>
+        </article>
+
+        <!-- 2 -->
+        <article class="plato">
+          <div class="plato-media">
+            <img src="/img/hamburguesa.png" alt="Hamburguesa">
+          </div>
+          <p class="plato-body">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit esse omnis illum animi
+            repellat quidem praesentium, perferendis dolores odit eos dolor nisi nesciunt in ullam
+            libero delectus minus consectetur!
+          </p>
+        </article>
+
+        <!-- 3 -->
+        <article class="plato">
+          <div class="plato-media">
+            <img src="/img/pasta.png" alt="Pasta">
+          </div>
+          <p class="plato-body">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit esse omnis illum animi
+            repellat quidem praesentium, perferendis dolores odit eos dolor nisi nesciunt in ullam
+            libero delectus minus consectetur!
+          </p>
+        </article>
+
+        <!-- 4 -->
+        <article class="plato">
+          <div class="plato-media">
+            <img src="/img/pizza.png" alt="Pizza">
+          </div>
+          <p class="plato-body">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit esse omnis illum animi
+            repellat quidem praesentium, perferendis dolores odit eos dolor nisi nesciunt in ullam
+            libero delectus minus consectetur!
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <section id="galeria">
+    <h2>Galería</h2>
+    <div class="grid-fotos">
+      <div class="g-img">
+        <img src="img/restaurante1.png" alt="">
+      </div>
+      <div class="g-img">
+        <img src="img/restaurante2.png" alt="">
+      </div>
+      <div class="g-img">
+        <img src="img/restaurante3.png" alt="">
+      </div>
+    </div>
+  </section>
+  <div class="ubi-contacto">
+    <section id="ubicacion">
+      <h2>Ubicación</h2>
+      <p>Avenida Circunvalación entre Hernán Siles Suazo y Suárez, Cochabamba — Bolivia</p>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2357.6960500561913!2d-66.1687871654724!3d-17.363068501625502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e3754fb3a1f2a7%3A0xd5e85b863772a8c9!2sPizza%20Fiorente%20-%20Caf%C3%A9!5e1!3m2!1ses-419!2sus!4v1761756763443!5m2!1ses-419!2sus"
+        
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+
+    <section id="contacto">
+      <h2>Contáctanos</h2>
+      
+      <div class="redes">
+        <div class="icons">
+          <a href=""><img src="/img/instagram.png" alt=""></a>
+          <a href=""><img src="/img/whatsapp.webp" alt=""></a>
+          <a href=""><img src="/img/facebook.png" alt=""></a>
+
+        </div>
+        <p>Teléfono: +591 60360806</p>
+      </div>
+      
+    </section>
+  </div>
+
+  <footer>
+  <p>© 2025 Don Sabor — Todos los derechos reservados</p>
+  <p>Tel: +591 60360806 | Correo: santidbd5@gmail.com</p>
+</footer>
+
+
+</body>
+</html>
